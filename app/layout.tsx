@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Baloo_2, Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import "@splenddev/kreativ-ui/styles.css";
+import { UIProvider } from "@splenddev/kreativ-ui";
+import { theme } from "@/components/theme";
 
-const geistSans = Geist({
+const geistSans = Baloo_2({
   variable: "--font-geist-sans",
   subsets: ["latin"],
 });
@@ -23,7 +26,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col font-sans">
+        <UIProvider
+          theme={theme}
+        >
+          {children}
+        </UIProvider>
+      </body>
     </html>
   );
 }
